@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Absen Harian</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        #kamera { width: 100%; max-width: 300px; background: #000; border-radius: 10px; }
+        button { padding: 15px 30px; background: green; color: white; border: none; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h3>Halo, <span id="nama"></span></h3>
+    <video id="kamera" autoplay playsinline></video>
+    <p id="info">Mengecek GPS...</p>
+    <button onclick="kirim()">KONFIRMASI ABSENSI</button>
+
+    <script>
+        document.getElementById("nama").innerText = localStorage.getItem("namaUser");
+        
+        async function start() {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            document.getElementById('kamera').srcObject = stream;
+        }
+        
+        navigator.geolocation.getCurrentPosition(pos => {
+            document.getElementById('info').innerText = "Lokasi: " + pos.coords.latitude + ", " + pos.coords.longitude;
+        });
+
+        function kirim() {
+            const URL = "URL_GOOGLE_SHEET_ANDA"; // <--- GANTI INI
+            const data = { 
+                nama: localStorage.getItem("namaUser"), 
+                lokasi: document.getElementById('info').innerText 
+            };
+            fetch(URL, { method: "POST", mode: "no-cors", body: JSON.stringify(data) })
+            .then(() => alert("Berhasil Absen!"));
+        }
+        start();
+    </script>
+</body>
+</html>

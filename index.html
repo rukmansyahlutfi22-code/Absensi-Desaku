@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Absensi Desa</title>
+    <style>
+        body { font-family: sans-serif; background: #1a3a5f; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px; border-radius: 15px; text-align: center; width: 80%; max-width: 300px; }
+        input { width: 90%; padding: 10px; margin: 15px 0; border: 2px solid #ddd; border-radius: 5px; text-align: center; font-size: 18px; }
+        button { width: 100%; padding: 10px; background: #357abd; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>Absensi Desa</h3>
+        <input type="password" id="pin" placeholder="PIN" maxlength="4">
+        <button onclick="cek()">MASUK APLIKASI</button>
+    </div>
+    <script>
+        function cek() {
+            if(document.getElementById('pin').value === "1234") {
+                localStorage.setItem("namaUser", "Sekretaris Desa");
+                window.location.href = "absen.html";
+            } else { alert("PIN Salah!"); }
+        }
+    </script>
+</body>
+</html>
